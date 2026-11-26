@@ -3,9 +3,9 @@ from pydantic import BaseModel, Field, field_validator
 
 
 class TaskCreate(BaseModel):
-    title: str = Field(min_length=3, max_length=50)
+    title: str = Field(min_length=3, max_length=50, examples=["Study FastAPI"])
     priority: Literal["low", "medium", "high"]
-    description: Optional[str] = "No description"
+    description: Optional[str] = Field("No description", examples=["Watch lecture 3"])
 
     @field_validator("title")
     def check_title(cls, value):
@@ -15,9 +15,9 @@ class TaskCreate(BaseModel):
 
 
 class TaskUpdate(BaseModel):
-    title: Optional[str] = Field(None, min_length=3, max_length=50)
+    title: Optional[str] = Field(None, min_length=3, max_length=50, examples=["Study Pydantic"])
     priority: Optional[Literal["low", "medium", "high"]] = None
-    description: Optional[str] = None
+    description: Optional[str] = Field(None, examples=["Updated description"])
 
     @field_validator("title")
     def check_title(cls, value):
